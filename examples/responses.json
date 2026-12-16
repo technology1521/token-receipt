@@ -1,0 +1,20 @@
+{
+  "object": "response",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 10000,
+    "input_tokens_details": {
+      "cached_tokens": 6000,
+      "cache_write_tokens": 2000,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 1500,
+        "ttl_12h_tokens": 500
+      }
+    },
+    "output_tokens": 1000,
+    "output_tokens_details": {
+      "reasoning_tokens": 400
+    },
+    "total_tokens": 11000
+  }
+}

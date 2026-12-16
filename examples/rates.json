@@ -1,0 +1,21 @@
+{
+  "chat": {
+    "regular": "2",
+    "read": "0.5",
+    "output": "6"
+  },
+  "responses": {
+    "regular": "2",
+    "read": "0.5",
+    "writeShort": "2.5",
+    "writeLong": "4",
+    "output": "6"
+  },
+  "messages": {
+    "regular": "2",
+    "read": "0.5",
+    "writeShort": "2.5",
+    "writeLong": "4",
+    "output": "6"
+  }
+}

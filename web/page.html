@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Token Receipt · Count cached and reasoning tokens once</title>
+<meta name="description" content="Read saved LLM usage JSON or JSONL in your browser. Inspect cache hits, reasoning tokens and estimates with your own rates.">
+<meta property="og:title" content="Token Receipt · 11,000 or 19,400?">
+<meta property="og:description" content="Spot double counting in saved token usage. Try three examples or inspect a file on your device.">
+<meta property="og:image" content="https://technology1521.github.io/token-receipt/preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://technology1521.github.io/token-receipt/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2317261e' rx='10'/%3E%3Cpath fill='%23d6fb79' d='M10 9h28v29l-7-4-7 4-7-4-7 4z'/%3E%3Cpath stroke='%2317261e' stroke-width='3' d='M16 17h16M16 24h10'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="shell">
+  <div class="brand"><svg aria-hidden="true" width="35" height="37" viewBox="0 0 35 37"><path fill="currentColor" d="M3 1h29v35l-7-4-7 4-8-4-7 4z"/><path d="M9 10h17M9 16h17M9 22h10" stroke="#d6fb79" stroke-width="3"/></svg>Token Receipt</div>
+  <nav><button id="lang" type="button" class="flat">中文</button><a class="flat" href="https://github.com/technology1521/token-receipt" rel="noreferrer">GitHub ↗</a></nav>
+</header>
+<main class="shell">
+  <div class="workspace">
+    <section class="edit">
+      <div class="badge"><i></i><span data-t="local">LOCAL SESSION</span></div>
+      <h1 data-t="title">Count each token once.</h1>
+      <p class="intro" data-t="intro">Inspect cache hits and reasoning inside a saved response. Your file stays in this tab.</p>
+      <div class="tabline"><span class="tiny" data-t="demos">TRY A SAMPLE</span><div id="samples" role="group">
+        <button data-example="chat">Chat</button><button data-example="responses">Responses</button><button data-example="messages">Messages</button><button data-example="review" data-t="reviewDemo">Bad rows</button>
+      </div></div>
+      <section class="editor" id="drop">
+        <div class="toolbar">
+          <label for="raw" data-t="input">Usage JSON / JSONL</label>
+          <div><button class="flat" id="choose" data-t="open">Open file</button><button class="flat" id="clear" data-t="clear">Clear</button></div>
+        </div>
+        <textarea id="raw" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="support" rows="8"></textarea>
+        <input type="file" id="file" accept=".json,.jsonl,.ndjson,.txt,application/json" hidden>
+        <div class="toolbar bottom">
+          <span id="source" class="tiny"></span>
+          <button class="primary" id="run"><span data-t="run">Make receipt</span> <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+      <p id="support" data-t="support" class="sub">Drop up to 2 MiB or 5,000 rows. Use one model and rate plan per format. Omit conversations and credentials.</p>
+      <p id="issue" class="issue" role="alert" hidden></p>
+      <details id="settings">
+        <summary><span data-t="rates">Rates per million tokens</span> <span id="rateStatus" class="tiny"></span></summary>
+        <div class="rate-inner">
+          <div id="rateFields"></div>
+          <p class="sub" data-t="priceTip"></p>
+          <label id="assumeLine" class="switch"><input type="checkbox" id="assume"><span data-t="assume"></span></label>
+          <div class="actions">
+            <button id="reset" class="subtle" data-t="reset"></button><button id="blank" class="flat" data-t="blank"></button>
+          </div>
+        </div>
+      </details>
+      <details id="diagnostics" hidden><summary id="problemCount"></summary><div id="problems"></div></details>
+    </section>
+    <section class="preview" aria-labelledby="ticketTitle">
+      <div class="grouprail" id="groups" hidden></div>
+      <div class="printer" aria-hidden="true"></div>
+      <article class="ticket" id="ticket">
+        <div class="sliptop"><h2 id="ticketTitle">Token Receipt</h2><span id="slipType"></span></div>
+        <div id="slip"></div>
+      </article>
+      <div class="exports">
+        <button id="image" class="subtle" data-t="png">Save PNG</button>
+        <button id="json" class="subtle" data-t="json">Save JSON</button>
+      </div>
+      <p id="scope" class="sub"></p>
+      <p id="live" role="status" aria-live="polite" class="sr"></p>
+    </section>
+  </div>
+  <details class="methods"><summary data-t="method">How the counts work</summary>
+    <div id="methodText"></div>
+    <div class="references"><a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/">Chat Completions ↗</a>
+    <a href="https://developers.openai.com/api/reference/resources/responses/methods/create/">Responses ↗</a>
+    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Messages ↗</a></div>
+  </details>
+</main>
+<footer class="shell"><a href="https://github.com/technology1521">technology1521</a><span>MIT · v1.0.0</span><a href="https://github.com/technology1521/token-receipt/issues/new" data-t="feedback">Report a problem ↗</a></footer>
+<noscript>Turn on JavaScript to calculate a receipt. 请启用 JavaScript 以生成用量小票。</noscript>
+<script>/*USAGE*/</script>
+<script>/*PRICING*/</script>
+<script>/*REPORT*/</script>
+<script id="examples" type="application/json">/*SAMPLES*/</script>
+<script>/*TEXT*/</script>
+<script>/*IMAGE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

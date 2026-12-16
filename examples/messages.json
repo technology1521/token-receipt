@@ -1,0 +1,13 @@
+{
+  "type": "message",
+  "usage": {
+    "input_tokens": 2000,
+    "cache_read_input_tokens": 6000,
+    "cache_creation_input_tokens": 2000,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 1500,
+      "ephemeral_1h_input_tokens": 500
+    },
+    "output_tokens": 1000
+  }
+}
