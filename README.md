@@ -25,6 +25,12 @@ Try [Responses](https://technology1521.github.io/token-receipt/?lang=en&sample=r
 | [Responses](https://developers.openai.com/api/docs/guides/prompt-caching) | `input_tokens` includes cache activity | 30 min and 12 h on supported records |
 | [Messages](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | `input_tokens` + `cache_read_input_tokens` + `cache_creation_input_tokens` | 5 min and 1 h |
 
+## Why can only five of seven rows be priced?
+
+[Try the separate 15,000 token experiment](https://technology1521.github.io/notes/token-math/). Change one cache lifetime, then try treating a missing write count as zero. The subtotal grows from $0.155 for five records to $0.183 for six. One record still has no lifetime. The rates are fictional.
+
+[Download the offline exercise](https://technology1521.github.io/data/token-math/token-math.zip) · [SHA-256](https://technology1521.github.io/data/token-math/SHA256SUMS.txt). Extract it and run `python compare.py` from that folder. With Node.js 22 or later, use `python compare.py --cli` to compare the decimal arithmetic against the bundled CLI.
+
 ## Use your own records
 
 1. Open the [page](https://technology1521.github.io/token-receipt/) or save the [standalone file](https://github.com/technology1521/token-receipt/releases/latest/download/token-receipt.html) and open it locally. Start with just the usage fields. Leave out conversation text and credentials.

@@ -25,6 +25,12 @@
 | [Responses](https://developers.openai.com/api/docs/guides/prompt-caching) | `input_tokens` 已含缓存 | 支持写入明细时分 30 分钟与 12 小时 |
 | [Messages](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | `input_tokens` 加缓存读取量与写入量 | 5 分钟与 1 小时 |
 
+## 七条记录，为什么只能给五条估价？
+
+[换一组 15,000 个 token 的记录试试](https://technology1521.github.io/zh/notes/token-math/)。先切换缓存时长，再把缺失的写入数假设为零。按练习中的虚构费率，五条记录小计 0.155 美元，六条记录小计 0.183 美元。剩下一条缺写入时长。
+
+[下载离线练习包](https://technology1521.github.io/data/token-math/token-math.zip) · [SHA-256](https://technology1521.github.io/data/token-math/SHA256SUMS.txt)。解压后在包内运行 `python compare.py` 独立复算。装有 Node.js 22 或以上版本时，用 `python compare.py --cli` 和随包提供的命令行工具核对。
+
 ## 用自己的记录试算
 
 1. 打开[网页](https://technology1521.github.io/token-receipt/?lang=zh)或[离线 HTML](https://github.com/technology1521/token-receipt/releases/latest/download/token-receipt.html)。只保留用量相关字段，去掉对话正文和凭据。
